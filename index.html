@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Ukubona — Genomic Data Sharing Framework</title>
+<title>Genomic Data Sharing Framework</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -11,25 +11,23 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --ink:        #0e0d0b;
-    --ink-2:      #2e2c27;
-    --ink-3:      #5a5850;
-    --ink-4:      #9a9890;
-    --paper:      #f5f2eb;
-    --paper-2:    #edeae0;
-    --paper-3:    #e4e0d4;
-    --teal:       #0f6e56;
-    --teal-light: #e1f5ee;
-    --purple:     #534ab7;
+    --ink:         #0e0d0b;
+    --ink-2:       #2e2c27;
+    --ink-3:       #5a5850;
+    --ink-4:       #9a9890;
+    --paper:       #f5f2eb;
+    --paper-2:     #edeae0;
+    --paper-3:     #e4e0d4;
+    --teal:        #0f6e56;
+    --teal-light:  #e1f5ee;
+    --purple:      #534ab7;
     --purple-light:#eeedfe;
-    --coral:      #993c1d;
-    --coral-light:#faece7;
-    --gold:       #ba7517;
-    --gold-light: #faeeda;
-    --rule:       rgba(14,13,11,0.12);
-    --serif:      'Cormorant Garamond', Georgia, serif;
-    --mono:       'DM Mono', monospace;
-    --display:    'Syne', sans-serif;
+    --coral:       #993c1d;
+    --coral-light: #faece7;
+    --rule:        rgba(14,13,11,0.12);
+    --serif:       'Cormorant Garamond', Georgia, serif;
+    --mono:        'DM Mono', monospace;
+    --display:     'Syne', sans-serif;
   }
 
   html { scroll-behavior: smooth; }
@@ -43,14 +41,13 @@
     overflow-x: hidden;
   }
 
-  /* ── GRAIN OVERLAY ── */
   body::before {
     content: '';
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 9999;
-    opacity: 0.035;
+    opacity: 0.03;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 200px;
   }
@@ -66,35 +63,36 @@
     animation: fadeUp 0.9s cubic-bezier(.16,1,.3,1) both;
   }
 
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:none; }
+  }
+
   .header-eyebrow {
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--ink-3);
-    margin-bottom: 1.2rem;
+    margin-bottom: 1rem;
     display: flex;
     align-items: center;
     gap: 0.8rem;
   }
-
   .header-eyebrow::before {
     content: '';
     display: inline-block;
-    width: 28px;
-    height: 1px;
+    width: 28px; height: 1px;
     background: var(--ink-3);
   }
 
   h1 {
     font-family: var(--display);
-    font-size: clamp(3.2rem, 7vw, 6rem);
+    font-size: clamp(3rem, 7vw, 5.5rem);
     font-weight: 800;
     line-height: 0.95;
     letter-spacing: -0.03em;
-    color: var(--ink);
   }
-
   h1 em {
     font-style: italic;
     font-weight: 400;
@@ -106,20 +104,18 @@
   .header-meta {
     text-align: right;
     font-family: var(--mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     color: var(--ink-4);
     line-height: 2;
   }
+  .header-meta span { display: block; }
 
-  .header-meta span {
-    display: block;
-  }
-
-  /* ── NAV PILLS ── */
+  /* ── NAV ── */
   .zone-nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
-    padding: 1.8rem 6vw;
+    padding: 1.6rem 6vw;
     border-bottom: 1px solid var(--rule);
     background: var(--paper-2);
     position: sticky;
@@ -127,23 +123,18 @@
     z-index: 100;
     animation: fadeUp 0.9s 0.1s cubic-bezier(.16,1,.3,1) both;
   }
-
   .zone-pill {
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    padding: 0.4rem 1rem;
+    padding: 0.38rem 1rem;
     border-radius: 100px;
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: all 0.2s;
+    border: 1px solid var(--rule);
     text-decoration: none;
     color: var(--ink-3);
-    background: transparent;
-    border-color: var(--rule);
+    transition: all 0.2s;
   }
-
   .zone-pill:hover { background: var(--paper-3); color: var(--ink); }
   .zone-pill.gst    { border-color: var(--teal);   color: var(--teal); }
   .zone-pill.gst:hover { background: var(--teal-light); }
@@ -155,51 +146,37 @@
   /* ── MAIN LAYOUT ── */
   main {
     display: grid;
-    grid-template-columns: 1fr 380px;
+    grid-template-columns: 1fr 390px;
     min-height: 100vh;
   }
 
-  /* ── LEFT: DAG COLUMN ── */
+  /* ── DAG COLUMN ── */
   .dag-column {
     padding: 4rem 4vw;
     border-right: 1px solid var(--rule);
     animation: fadeUp 0.9s 0.15s cubic-bezier(.16,1,.3,1) both;
   }
-
-  .dag-section-label {
+  .dag-label {
     font-family: var(--mono);
-    font-size: 0.65rem;
+    font-size: 0.63rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
     gap: 0.6rem;
+    color: var(--ink-3);
   }
-
-  .dag-section-label .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
+  .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
   .dot.teal   { background: var(--teal); }
   .dot.purple { background: var(--purple); }
   .dot.coral  { background: var(--coral); }
 
-  .dag-wrapper {
-    width: 100%;
-    border-radius: 8px;
-    overflow: hidden;
-  }
+  .dag-wrapper { width:100%; border-radius:8px; overflow:hidden; }
 
-  /* SVG text overrides for paper bg */
-  .dag-wrapper svg text { fill: var(--ink-2); }
-
-  /* ── RIGHT: NARRATIVE COLUMN ── */
+  /* ── NARRATIVE COLUMN ── */
   .narrative-column {
-    padding: 4rem 3vw 4rem 3vw;
+    padding: 4rem 3vw;
     position: sticky;
     top: 57px;
     height: calc(100vh - 57px);
@@ -208,9 +185,8 @@
     scrollbar-color: var(--rule) transparent;
     animation: fadeUp 0.9s 0.2s cubic-bezier(.16,1,.3,1) both;
   }
-
   .narrative-column::-webkit-scrollbar { width: 4px; }
-  .narrative-column::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+  .narrative-column::-webkit-scrollbar-thumb { background: var(--rule); }
 
   .narrative-section {
     margin-bottom: 3.5rem;
@@ -220,56 +196,42 @@
     transform: translateY(16px);
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
-
-  .narrative-section.visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  .narrative-section:last-child { border-bottom: none; margin-bottom: 0; }
+  .narrative-section.visible { opacity:1; transform:none; }
+  .narrative-section:last-child { border-bottom:none; margin-bottom:0; }
 
   .section-tag {
     font-family: var(--mono);
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.8rem;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.25rem 0.7rem;
+    padding: 0.22rem 0.65rem;
     border-radius: 4px;
   }
-
-  .tag-gst    { background: var(--teal-light);   color: var(--teal); }
-  .tag-princ  { background: var(--purple-light); color: var(--purple); }
-  .tag-dj     { background: var(--coral-light);  color: var(--coral); }
-  .tag-axiom  { background: var(--gold-light);   color: var(--gold); }
-  .tag-power  { background: var(--coral-light);  color: var(--coral); }
+  .tag-gst   { background: var(--teal-light);   color: var(--teal); }
+  .tag-princ { background: var(--purple-light); color: var(--purple); }
+  .tag-dj    { background: var(--coral-light);  color: var(--coral); }
+  .tag-axiom { background: var(--paper-3);      color: var(--ink-3); }
 
   .narrative-section h2 {
     font-family: var(--display);
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.2;
     margin-bottom: 1rem;
-    color: var(--ink);
   }
-
   .narrative-section p {
-    font-size: 0.95rem;
+    font-size: 0.93rem;
     line-height: 1.8;
     color: var(--ink-2);
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.85rem;
   }
-
   .narrative-section p:last-child { margin-bottom: 0; }
-
-  .narrative-section strong {
-    font-weight: 600;
-    color: var(--ink);
-  }
+  .narrative-section strong { font-weight: 600; color: var(--ink); }
 
   .pullquote {
     margin: 1.5rem 0;
@@ -278,7 +240,6 @@
     background: var(--paper-2);
     border-radius: 0 6px 6px 0;
   }
-
   .pullquote p {
     font-family: var(--serif);
     font-style: italic;
@@ -288,138 +249,91 @@
     margin: 0;
   }
 
-  .power-grid {
-    display: grid;
-    gap: 0.7rem;
-    margin-top: 1rem;
-  }
-
-  .power-item {
-    background: var(--paper-2);
-    border: 1px solid var(--rule);
-    border-radius: 6px;
-    padding: 0.75rem 1rem;
-  }
-
-  .power-item-label {
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--coral);
-    margin-bottom: 0.3rem;
-  }
-
-  .power-item p {
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: var(--ink-2);
-    margin: 0;
-  }
-
   /* ── FOOTER ── */
   footer {
     border-top: 1px solid var(--rule);
-    padding: 2.5rem 6vw;
+    padding: 2.2rem 6vw;
     display: flex;
     align-items: center;
     justify-content: space-between;
     background: var(--paper-2);
-    grid-column: 1 / -1;
+    grid-column: 1/-1;
   }
-
   .footer-logo {
     font-family: var(--display);
-    font-size: 1.1rem;
+    font-size: 1.6rem;
     font-weight: 800;
     letter-spacing: -0.03em;
-    color: var(--ink);
   }
-
   .footer-meta {
     font-family: var(--mono);
-    font-size: 0.65rem;
+    font-size: 0.63rem;
     letter-spacing: 0.1em;
     color: var(--ink-4);
     text-align: right;
     line-height: 1.9;
   }
 
-  /* ── ANIMATIONS ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  /* ── SVG TOKEN STYLES (for inline SVG on paper bg) ── */
-  .dag-wrapper .box-teal   { fill: var(--teal-light);   stroke: var(--teal);   stroke-width: 0.5; }
-  .dag-wrapper .box-purple { fill: var(--purple-light); stroke: var(--purple); stroke-width: 0.5; }
-  .dag-wrapper .box-coral  { fill: var(--coral-light);  stroke: var(--coral);  stroke-width: 0.5; }
-  .dag-wrapper .box-neutral{ fill: var(--paper-3);      stroke: var(--rule); stroke-width: 0.5; }
-  .dag-wrapper .zone-bg-teal   { fill: rgba(15,110,86,0.06);  stroke: rgba(15,110,86,0.22); }
-  .dag-wrapper .zone-bg-purple { fill: rgba(83,74,183,0.06);  stroke: rgba(83,74,183,0.22); }
-  .dag-wrapper .zone-bg-coral  { fill: rgba(153,60,29,0.06);  stroke: rgba(153,60,29,0.22); }
-  .dag-wrapper .lbl-teal   { fill: var(--teal); }
-  .dag-wrapper .lbl-purple { fill: var(--purple); }
-  .dag-wrapper .lbl-coral  { fill: var(--coral); }
-  .dag-wrapper .lbl-ink    { fill: var(--ink-2); }
-  .dag-wrapper .lbl-muted  { fill: var(--ink-4); font-style: italic; }
-  .dag-wrapper .arr-line   { stroke: var(--ink-3); stroke-width: 1; fill: none; }
-  .dag-wrapper .arr-dash   { stroke: var(--ink-4); stroke-width: 0.7; fill: none; stroke-dasharray: 4 3; }
-  .dag-wrapper .zone-label { fill: var(--ink-3); font-weight: 500; font-size: 11px; font-family: 'DM Mono', monospace; letter-spacing: 0.12em; }
-  .dag-wrapper text        { font-family: 'Syne', sans-serif; }
+  /* ── SVG TOKEN STYLES ── */
+  .dag-wrapper .box-teal   { fill:var(--teal-light);   stroke:var(--teal);   stroke-width:0.5; }
+  .dag-wrapper .box-purple { fill:var(--purple-light); stroke:var(--purple); stroke-width:0.5; }
+  .dag-wrapper .box-coral  { fill:var(--coral-light);  stroke:var(--coral);  stroke-width:0.5; }
+  .dag-wrapper .box-neutral{ fill:var(--paper-3);      stroke:var(--rule);   stroke-width:0.5; }
+  .dag-wrapper .zone-bg-teal   { fill:rgba(15,110,86,0.06);  stroke:rgba(15,110,86,0.22); }
+  .dag-wrapper .zone-bg-purple { fill:rgba(83,74,183,0.06);  stroke:rgba(83,74,183,0.22); }
+  .dag-wrapper .zone-bg-coral  { fill:rgba(153,60,29,0.06);  stroke:rgba(153,60,29,0.22); }
+  .dag-wrapper .lbl-teal   { fill:var(--teal); }
+  .dag-wrapper .lbl-purple { fill:var(--purple); }
+  .dag-wrapper .lbl-coral  { fill:var(--coral); }
+  .dag-wrapper .lbl-ink    { fill:var(--ink-2); }
+  .dag-wrapper .lbl-muted  { fill:var(--ink-4); font-style:italic; }
+  .dag-wrapper .arr-line   { stroke:var(--ink-3); stroke-width:1; fill:none; }
+  .dag-wrapper .arr-dash   { stroke:var(--ink-4); stroke-width:0.7; fill:none; stroke-dasharray:4 3; }
+  .dag-wrapper .zone-label { fill:var(--ink-3); font-weight:500; font-size:11px; font-family:'DM Mono',monospace; letter-spacing:0.12em; }
+  .dag-wrapper text        { font-family:'Syne',sans-serif; }
 
   @media (max-width: 900px) {
     main { grid-template-columns: 1fr; }
-    .narrative-column { position: static; height: auto; border-top: 1px solid var(--rule); }
-    header { grid-template-columns: 1fr; }
-    .header-meta { text-align: left; }
+    .narrative-column { position:static; height:auto; border-top:1px solid var(--rule); }
+    header { grid-template-columns:1fr; }
+    .header-meta { text-align:left; }
   }
 </style>
 </head>
 <body>
 
-<!-- ══════════════ HEADER ══════════════ -->
 <header>
   <div>
-    <div class="header-eyebrow">Ukubona LLC · PhD Framework Document</div>
+    <div class="header-eyebrow">PhD Framework Document</div>
     <h1>Genomic<br/><em>Data Sharing</em><br/>Framework</h1>
   </div>
   <div class="header-meta">
-    <span>Framework: Debbie</span>
-    <span>Version: Revised</span>
+    <span>Candidate: Debbie</span>
+    <span>Version: Revised Architecture</span>
     <span>Pipeline: GST → Principlism → DJ</span>
     <span>Context: LMIC · Uganda · Sub-Saharan Africa</span>
   </div>
 </header>
 
-<!-- ══════════════ ZONE NAV ══════════════ -->
 <nav class="zone-nav">
   <a href="#gst"   class="zone-pill gst">01 · General Systems Theory</a>
   <a href="#princ" class="zone-pill princ">02 · Principlism</a>
   <a href="#dj"    class="zone-pill dj">03 · Distributive Justice</a>
-  <a href="#power" class="zone-pill">04 · Power Dynamics</a>
-  <a href="#axiom" class="zone-pill">05 · Core Axiom</a>
+  <a href="#axiom" class="zone-pill">04 · Core Axiom</a>
 </nav>
 
-<!-- ══════════════ MAIN ══════════════ -->
 <main>
-
-  <!-- ── LEFT: DAG ── -->
   <div class="dag-column">
-    <div class="dag-section-label">
-      <span class="dot teal"></span>
-      <span style="color:var(--teal)">GST</span>
+    <div class="dag-label">
+      <span class="dot teal"></span><span style="color:var(--teal)">GST</span>
       <span style="color:var(--ink-4)">→</span>
-      <span class="dot purple"></span>
-      <span style="color:var(--purple)">Principlism</span>
+      <span class="dot purple"></span><span style="color:var(--purple)">Principlism</span>
       <span style="color:var(--ink-4)">→</span>
-      <span class="dot coral"></span>
-      <span style="color:var(--coral)">Distributive Justice</span>
+      <span class="dot coral"></span><span style="color:var(--coral)">Distributive Justice</span>
     </div>
 
     <div class="dag-wrapper">
-<svg width="100%" viewBox="0 0 660 1760" xmlns="http://www.w3.org/2000/svg">
+<svg width="100%" viewBox="0 0 660 1460" xmlns="http://www.w3.org/2000/svg">
 <defs>
   <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
     <path d="M2 1L8 5L2 9" fill="none" stroke="#5a5850" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -435,280 +349,213 @@
 <text x="52" y="31" class="zone-label">GST zone</text>
 <rect x="130" y="22" width="12" height="12" rx="2" fill="rgba(83,74,183,0.18)" stroke="#534ab7" stroke-width="0.8"/>
 <text x="148" y="31" class="zone-label">Principlism</text>
-<rect x="236" y="22" width="12" height="12" rx="2" fill="rgba(153,60,29,0.18)" stroke="#993c1d" stroke-width="0.8"/>
-<text x="254" y="31" class="zone-label">Dist. Justice</text>
-<line x1="350" y1="28" x2="376" y2="28" class="arr-line" marker-end="url(#arr)"/>
-<text x="382" y="31" class="zone-label">causal</text>
-<line x1="440" y1="28" x2="466" y2="28" class="arr-dash" marker-end="url(#arr-d)"/>
-<text x="472" y="31" class="zone-label">informs</text>
-<text x="540" y="31" class="zone-label" style="fill:#9a9890">✦ = new node</text>
+<rect x="240" y="22" width="12" height="12" rx="2" fill="rgba(153,60,29,0.18)" stroke="#993c1d" stroke-width="0.8"/>
+<text x="258" y="31" class="zone-label">Dist. Justice</text>
+<line x1="358" y1="28" x2="384" y2="28" class="arr-line" marker-end="url(#arr)"/>
+<text x="390" y="31" class="zone-label">causal</text>
+<line x1="452" y1="28" x2="478" y2="28" class="arr-dash" marker-end="url(#arr-d)"/>
+<text x="484" y="31" class="zone-label">informs</text>
 
-<!-- ═══ ZONE 1: GST ═══ -->
-<rect class="zone-bg-teal" x="14" y="60" width="632" height="548" rx="12" stroke-width="0.8"/>
+<!-- ═══ GST ZONE ═══ -->
+<rect class="zone-bg-teal" x="14" y="60" width="632" height="468" rx="12" stroke-width="0.8"/>
 <text x="28" y="80" class="zone-label lbl-teal">GST — upstream source</text>
 
-<!-- GST Theory Anchor -->
 <rect class="box-teal" x="170" y="90" width="320" height="58" rx="8"/>
 <text x="330" y="114" text-anchor="middle" font-family="Syne" font-size="14" font-weight="700" fill="#0f6e56">General Systems Theory</text>
-<text x="330" y="133" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Structural flow · multi-level architecture · feedback loops</text>
+<text x="330" y="133" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Interdependence · Feedback · System Boundaries · Interactions</text>
 
-<line x1="330" y1="148" x2="330" y2="170" class="arr-line" marker-end="url(#arr)"/>
+<line x1="330" y1="148" x2="330" y2="168" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Levels -->
-<rect class="box-teal" x="110" y="170" width="440" height="46" rx="8"/>
-<text x="330" y="188" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Levels of Operation</text>
-<text x="330" y="206" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Individual · Institutional · National · International (EGA, dbGaP)</text>
+<rect class="box-teal" x="80" y="168" width="500" height="46" rx="8"/>
+<text x="330" y="186" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Levels of Operation</text>
+<text x="330" y="204" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Individual · Institutional · National · International (H3Africa Bionet, EGA, dbGaP)</text>
 
-<line x1="220" y1="216" x2="175" y2="240" class="arr-line" marker-end="url(#arr)"/>
-<line x1="440" y1="216" x2="485" y2="240" class="arr-line" marker-end="url(#arr)"/>
+<line x1="220" y1="214" x2="175" y2="238" class="arr-line" marker-end="url(#arr)"/>
+<line x1="440" y1="214" x2="485" y2="238" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Individual Factors -->
-<rect class="box-teal" x="30" y="240" width="280" height="58" rx="8"/>
-<text x="170" y="262" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Individual Factors ✦</text>
-<text x="170" y="279" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Gender · Age · Values · Family (genetic/molecular)</text>
-<text x="170" y="291" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#0f6e56" opacity="0.7">GST: individual level</text>
+<rect class="box-teal" x="30" y="238" width="280" height="58" rx="8"/>
+<text x="170" y="260" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Individual Factors</text>
+<text x="170" y="278" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Gender · Age · Values · Genetic &amp; Molecular</text>
+<text x="170" y="290" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#0f6e56" opacity="0.65">(independent of family structure)</text>
 
-<!-- Practices -->
-<rect class="box-teal" x="350" y="240" width="280" height="58" rx="8"/>
-<text x="490" y="262" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Practices</text>
-<text x="490" y="279" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Platforms · Policies · Guidelines</text>
-<text x="490" y="291" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#0f6e56" opacity="0.7">GST: operational level</text>
+<rect class="box-teal" x="350" y="238" width="280" height="58" rx="8"/>
+<text x="490" y="260" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Practices</text>
+<text x="490" y="278" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Platforms · Policies · Guidelines</text>
+<text x="490" y="290" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#0f6e56" opacity="0.65">GST: operational level</text>
 
-<line x1="170" y1="298" x2="170" y2="326" class="arr-line" marker-end="url(#arr)"/>
-<line x1="490" y1="298" x2="490" y2="326" class="arr-line" marker-end="url(#arr)"/>
+<line x1="170" y1="296" x2="170" y2="320" class="arr-line" marker-end="url(#arr)"/>
+<line x1="490" y1="296" x2="490" y2="320" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Awareness -->
-<rect class="box-teal" x="30" y="326" width="280" height="50" rx="8"/>
-<text x="170" y="346" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Awareness</text>
-<text x="170" y="364" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Of guidelines, policies &amp; platforms</text>
+<rect class="box-teal" x="30" y="320" width="280" height="46" rx="8"/>
+<text x="170" y="340" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Awareness</text>
+<text x="170" y="357" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Of guidelines, policies &amp; platforms</text>
 
-<!-- Training -->
-<rect class="box-teal" x="350" y="326" width="280" height="50" rx="8"/>
-<text x="490" y="346" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Training &amp; Capacity Building</text>
-<text x="490" y="364" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">REC literacy · Researcher negotiation · Regulator oversight</text>
+<rect class="box-teal" x="350" y="320" width="280" height="46" rx="8"/>
+<text x="490" y="340" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Training &amp; Capacity Building</text>
+<text x="490" y="357" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">REC literacy · Research negotiation · Oversight</text>
 
-<line x1="170" y1="376" x2="170" y2="406" class="arr-line" marker-end="url(#arr)"/>
-<line x1="490" y1="376" x2="490" y2="406" class="arr-line" marker-end="url(#arr)"/>
-<line x1="310" y1="430" x2="350" y2="430" class="arr-line" marker-end="url(#arr)"/>
+<line x1="170" y1="366" x2="170" y2="392" class="arr-line" marker-end="url(#arr)"/>
+<line x1="490" y1="366" x2="490" y2="392" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Stakeholders -->
-<rect class="box-teal" x="30" y="406" width="440" height="68" rx="8"/>
-<text x="250" y="428" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Stakeholders</text>
-<text x="250" y="446" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Regulators · National REC · Collaborators · Funders · Journal publishers</text>
-<text x="250" y="462" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">CAB members · Research groups · Research participants</text>
+<rect class="box-teal" x="30" y="392" width="600" height="58" rx="8"/>
+<text x="330" y="415" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Stakeholders</text>
+<text x="330" y="432" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Regulators · National REC · Collaborators · Lawyers · Funders</text>
+<text x="330" y="444" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">CAB members · Publishers · Research groups · Participants</text>
 
-<line x1="250" y1="474" x2="250" y2="500" class="arr-line" marker-end="url(#arr)"/>
+<line x1="330" y1="450" x2="330" y2="474" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Guidelines -->
-<rect class="box-teal" x="30" y="500" width="600" height="48" rx="8"/>
-<text x="330" y="520" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#0f6e56">Institutional · National · International Guidelines, Policies &amp; Laws</text>
-<text x="330" y="538" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Govern all stakeholder relationships and data sharing at every level</text>
+<rect class="box-teal" x="30" y="474" width="600" height="44" rx="8"/>
+<text x="330" y="492" text-anchor="middle" font-family="Syne" font-size="12" font-weight="700" fill="#0f6e56">Institutional · National · International Guidelines, Policies &amp; Laws</text>
+<text x="330" y="508" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#0f6e56">Boundary conditions governing all stakeholder relationships</text>
 
-<line x1="330" y1="548" x2="330" y2="574" class="arr-line" marker-end="url(#arr)" stroke-width="1.5"/>
+<line x1="330" y1="518" x2="330" y2="542" class="arr-line" marker-end="url(#arr)" stroke-width="1.5"/>
 
-<!-- ═══ ZONE 2: PRINCIPLISM ═══ -->
-<rect class="zone-bg-purple" x="14" y="574" width="632" height="470" rx="12" stroke-width="0.8"/>
-<text x="28" y="594" class="zone-label lbl-purple">Principlism — mediating constraint layer</text>
+<!-- ═══ PRINCIPLISM ZONE ═══ -->
+<rect class="zone-bg-purple" x="14" y="542" width="632" height="396" rx="12" stroke-width="0.8"/>
+<text x="28" y="562" class="zone-label lbl-purple">Principlism — mediating constraint layer</text>
 
-<!-- GST informs Principlism dashed -->
-<line x1="600" y1="420" x2="636" y2="420" class="arr-dash"/>
-<line x1="636" y1="420" x2="636" y2="640" class="arr-dash"/>
-<line x1="636" y1="640" x2="502" y2="640" class="arr-dash" marker-end="url(#arr-d)"/>
-<text x="644" y="538" text-anchor="start" font-family="DM Mono" font-size="9" fill="#9a9890" transform="rotate(90,644,538)">GST informs Principlism</text>
+<!-- cross-zone dashed -->
+<line x1="600" y1="430" x2="640" y2="430" class="arr-dash"/>
+<line x1="640" y1="430" x2="640" y2="616" class="arr-dash"/>
+<line x1="640" y1="616" x2="502" y2="616" class="arr-dash" marker-end="url(#arr-d)"/>
+<text x="648" y="520" text-anchor="start" font-family="DM Mono" font-size="9" fill="#9a9890" transform="rotate(90,648,520)">GST informs Principlism</text>
 
-<!-- Principlism Anchor -->
-<rect class="box-purple" x="170" y="604" width="320" height="58" rx="8"/>
-<text x="330" y="628" text-anchor="middle" font-family="Syne" font-size="14" font-weight="700" fill="#534ab7">Principlism</text>
-<text x="330" y="647" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Autonomy · Beneficence · Non-maleficence · Justice</text>
+<rect class="box-purple" x="170" y="572" width="320" height="58" rx="8"/>
+<text x="330" y="596" text-anchor="middle" font-family="Syne" font-size="14" font-weight="700" fill="#534ab7">Principlism</text>
+<text x="330" y="615" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Autonomy · Beneficence · Non-maleficence · Justice</text>
 
-<line x1="330" y1="662" x2="330" y2="684" class="arr-line" marker-end="url(#arr)"/>
+<line x1="330" y1="630" x2="330" y2="650" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Attitudes -->
-<rect class="box-purple" x="170" y="684" width="320" height="48" rx="8"/>
-<text x="330" y="704" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#534ab7">Attitudes</text>
-<text x="330" y="722" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Shaped by individual factors and awareness upstream</text>
+<rect class="box-purple" x="170" y="650" width="320" height="44" rx="8"/>
+<text x="330" y="670" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#534ab7">Attitudes</text>
+<text x="330" y="686" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Shaped by individual factors and awareness upstream</text>
 
-<line x1="230" y1="732" x2="175" y2="756" class="arr-line" marker-end="url(#arr)"/>
-<line x1="430" y1="732" x2="485" y2="756" class="arr-line" marker-end="url(#arr)"/>
+<line x1="240" y1="694" x2="175" y2="718" class="arr-line" marker-end="url(#arr)"/>
+<line x1="420" y1="694" x2="485" y2="718" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Relational Factors -->
-<rect class="box-purple" x="30" y="756" width="280" height="64" rx="8"/>
-<text x="170" y="778" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#534ab7">Relational Factors ✦</text>
-<text x="170" y="796" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Trust · Collaboration · Communication</text>
-<text x="170" y="810" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#534ab7" opacity="0.7">incl. Henrietta Lacks echoes</text>
+<rect class="box-purple" x="30" y="718" width="280" height="72" rx="8"/>
+<text x="170" y="739" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#534ab7">Social &amp; Relational Factors</text>
+<text x="170" y="756" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Trust · Collaboration · Communication</text>
+<text x="170" y="771" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7" font-weight="600">Stigmatization · Discrimination · Shame</text>
+<text x="170" y="783" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#534ab7" opacity="0.65">(endogenous variables)</text>
 
-<!-- Community Engagement -->
-<rect class="box-purple" x="350" y="756" width="280" height="64" rx="8"/>
-<text x="490" y="778" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#534ab7">Community Engagement ✦</text>
-<text x="490" y="796" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Participant autonomy · Informed consent</text>
-<text x="490" y="810" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#534ab7" opacity="0.7">re-identification · social/legal risk mitigation</text>
+<rect class="box-purple" x="350" y="718" width="280" height="72" rx="8"/>
+<text x="490" y="739" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#534ab7">Community Engagement</text>
+<text x="490" y="756" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Participant autonomy · Informed consent</text>
+<text x="490" y="771" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Social risk mitigation</text>
 
-<line x1="170" y1="820" x2="170" y2="852" class="arr-line" marker-end="url(#arr)"/>
-<line x1="490" y1="820" x2="490" y2="852" class="arr-line" marker-end="url(#arr)"/>
-<line x1="210" y1="868" x2="298" y2="868" class="arr-line" marker-end="url(#arr)"/>
+<line x1="170" y1="790" x2="170" y2="820" class="arr-line" marker-end="url(#arr)"/>
+<line x1="490" y1="790" x2="490" y2="820" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Ethical Filter -->
-<rect class="box-purple" x="30" y="852" width="600" height="50" rx="8"/>
-<text x="330" y="872" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#534ab7">Ethical Filter for Stakeholder Action</text>
-<text x="330" y="890" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Principlism constrains how stakeholders engage across all levels</text>
+<rect class="box-purple" x="30" y="820" width="600" height="60" rx="8"/>
+<text x="330" y="842" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#534ab7">Ethical Concerns</text>
+<text x="330" y="859" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#534ab7">Informed consent · Risk of re-identifiability · Data misuse · Compromise</text>
 
-<!-- Principlism informs DJ dashed -->
-<line x1="30" y1="878" x2="8" y2="878" class="arr-dash"/>
-<line x1="8" y1="878" x2="8" y2="1070" class="arr-dash"/>
-<line x1="8" y1="1070" x2="28" y2="1070" class="arr-dash" marker-end="url(#arr-d)"/>
-<text x="0" y="980" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#9a9890" transform="rotate(-90,0,980)">Principlism informs DJ</text>
+<!-- feedback dash left -->
+<line x1="30" y1="848" x2="8" y2="848" class="arr-dash"/>
+<line x1="8" y1="848" x2="8" y2="1016" class="arr-dash"/>
+<line x1="8" y1="1016" x2="28" y2="1016" class="arr-dash" marker-end="url(#arr-d)"/>
+<text x="0" y="938" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#9a9890" transform="rotate(-90,0,938)">Principlism informs DJ</text>
 
-<line x1="330" y1="902" x2="330" y2="928" class="arr-line" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="330" y1="880" x2="330" y2="898" class="arr-line" stroke-width="1.5" marker-end="url(#arr)"/>
 
-<!-- ═══ ZONE 3: DISTRIBUTIVE JUSTICE ═══ -->
-<rect class="zone-bg-coral" x="14" y="928" width="632" height="498" rx="12" stroke-width="0.8"/>
-<text x="28" y="948" class="zone-label lbl-coral">Distributive Justice — outcome layer</text>
+<!-- ═══ DISTRIBUTIVE JUSTICE ZONE ═══ -->
+<rect class="zone-bg-coral" x="14" y="898" width="632" height="418" rx="12" stroke-width="0.8"/>
+<text x="28" y="918" class="zone-label lbl-coral">Distributive Justice — outcome layer</text>
 
-<!-- DJ Anchor -->
-<rect class="box-coral" x="170" y="958" width="320" height="58" rx="8"/>
-<text x="330" y="980" text-anchor="middle" font-family="Syne" font-size="14" font-weight="700" fill="#993c1d">Distributive Justice</text>
-<text x="330" y="999" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Power &amp; equity lens · LMIC vs HIC · Data ownership</text>
+<rect class="box-coral" x="170" y="928" width="320" height="58" rx="8"/>
+<text x="330" y="950" text-anchor="middle" font-family="Syne" font-size="14" font-weight="700" fill="#993c1d">Distributive Justice</text>
+<text x="330" y="969" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Power &amp; equity lens · Ethical Imperialism · Benefit Sharing</text>
 
-<line x1="230" y1="1016" x2="175" y2="1040" class="arr-line" marker-end="url(#arr)"/>
-<line x1="430" y1="1016" x2="485" y2="1040" class="arr-line" marker-end="url(#arr)"/>
+<line x1="240" y1="986" x2="180" y2="1010" class="arr-line" marker-end="url(#arr)"/>
+<line x1="420" y1="986" x2="480" y2="1010" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Power Dynamics -->
-<rect class="box-coral" x="30" y="1040" width="280" height="72" rx="8"/>
-<text x="170" y="1062" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#993c1d">Power Dynamics</text>
-<text x="170" y="1080" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">LMIC vs. HIC · Researcher vs. participant</text>
-<text x="170" y="1096" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Institutional imbalances · Commercialisation</text>
+<rect class="box-coral" x="30" y="1010" width="280" height="72" rx="8"/>
+<text x="170" y="1031" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#993c1d">Power Dynamics</text>
+<text x="170" y="1049" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">LMIC vs. HIC · Researcher vs. Participant</text>
+<text x="170" y="1064" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Institutional imbalances · Commercialisation</text>
 
-<!-- Data Sovereignty -->
-<rect class="box-coral" x="350" y="1040" width="280" height="72" rx="8"/>
-<text x="490" y="1062" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#993c1d">Data Sovereignty</text>
-<text x="490" y="1080" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Ownership · Commercialisation risk</text>
-<text x="490" y="1096" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Re-identification · Inequity risk</text>
+<rect class="box-coral" x="350" y="1010" width="280" height="72" rx="8"/>
+<text x="490" y="1031" text-anchor="middle" font-family="Syne" font-size="13" font-weight="700" fill="#993c1d">Legal &amp; Sovereignty Issues</text>
+<text x="490" y="1049" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Data Ownership · Access · Intellectual Property</text>
+<text x="490" y="1064" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">National Sovereignty</text>
 
-<line x1="170" y1="1112" x2="170" y2="1142" class="arr-line" marker-end="url(#arr)"/>
-<line x1="490" y1="1112" x2="490" y2="1142" class="arr-line" marker-end="url(#arr)"/>
-<line x1="210" y1="1158" x2="298" y2="1158" class="arr-line" marker-end="url(#arr)"/>
+<line x1="170" y1="1082" x2="170" y2="1110" class="arr-line" marker-end="url(#arr)"/>
+<line x1="490" y1="1082" x2="490" y2="1110" class="arr-line" marker-end="url(#arr)"/>
 
-<!-- Outcome -->
-<rect class="box-coral" x="30" y="1142" width="600" height="80" rx="8" stroke-width="1.2"/>
-<text x="330" y="1168" text-anchor="middle" font-family="Syne" font-size="14" font-weight="700" fill="#993c1d">Outcome</text>
-<text x="330" y="1187" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Streamlined genomic data sharing · Justice · Equity</text>
-<text x="330" y="1204" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Stipulated benefit-sharing framework · Researcher &amp; regulator empowerment</text>
+<rect class="box-coral" x="30" y="1110" width="600" height="76" rx="8" stroke-width="1.2"/>
+<text x="330" y="1136" text-anchor="middle" font-family="Syne" font-size="14" font-weight="700" fill="#993c1d">Outcome</text>
+<text x="330" y="1154" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Streamlined genomic data sharing · Justice · Equity</text>
+<text x="330" y="1170" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#993c1d">Stipulated benefit-sharing framework · Stakeholder &amp; System Empowerment</text>
 
-<!-- feedback loop -->
-<line x1="632" y1="1182" x2="650" y2="1182" class="arr-dash"/>
-<line x1="650" y1="1182" x2="650" y2="180" class="arr-dash"/>
-<line x1="650" y1="180" x2="492" y2="180" class="arr-dash" marker-end="url(#arr-d)"/>
-<text x="658" y="700" text-anchor="start" font-family="DM Mono" font-size="9" fill="#9a9890" transform="rotate(90,658,700)">feedback: inequitable output → upstream reconfiguration</text>
+<!-- feedback right -->
+<line x1="630" y1="1148" x2="652" y2="1148" class="arr-dash"/>
+<line x1="652" y1="1148" x2="652" y2="186" class="arr-dash"/>
+<line x1="652" y1="186" x2="582" y2="186" class="arr-dash" marker-end="url(#arr-d)"/>
+<text x="660" y="680" text-anchor="start" font-family="DM Mono" font-size="9" fill="#9a9890" transform="rotate(90,660,680)">feedback: inequitable output → upstream reconfiguration</text>
 
-<!-- Axiom -->
-<rect class="box-neutral" x="30" y="1254" width="600" height="52" rx="8"/>
-<text x="330" y="1276" text-anchor="middle" font-family="Cormorant Garamond" font-size="14" font-style="italic" fill="#2e2c27">"If outcomes are inequitable, the error is upstream."</text>
-<text x="330" y="1296" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#9a9890">Ethics is a function of state space. Systemic capacity dictates ethical possibility.</text>
+<!-- AXIOM BOX -->
+<rect class="box-neutral" x="30" y="1216" width="600" height="52" rx="8"/>
+<text x="330" y="1238" text-anchor="middle" font-family="Cormorant Garamond" font-size="14" font-style="italic" fill="#2e2c27">"If outcomes are inequitable, the error is upstream."</text>
+<text x="330" y="1257" text-anchor="middle" font-family="DM Mono" font-size="10" fill="#9a9890">Ethics is a function of state space. Systemic capacity dictates ethical possibility.</text>
 
-<text x="330" y="1336" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#9a9890">✦ = newly added node (revised framework) · dashed = informs relationship · solid = causal</text>
-
+<text x="330" y="1294" text-anchor="middle" font-family="DM Mono" font-size="9" fill="#9a9890">dashed = informs relationship · solid = causal</text>
 </svg>
-    </div><!-- /dag-wrapper -->
-  </div><!-- /dag-column -->
+    </div>
+  </div>
 
-  <!-- ── RIGHT: NARRATIVE ── -->
   <aside class="narrative-column">
 
     <div class="narrative-section" id="gst">
       <div class="section-tag tag-gst">01 · General Systems Theory</div>
       <h2>Mapping the Upstream Landscape</h2>
-      <p>The framework begins with <strong>General Systems Theory</strong> as the exogenous determinant — the structural facts of the world before any ethical principle is applied. It asks a prior question: what is actually possible here, given the system we are operating within?</p>
-      <p>GST operates across four levels simultaneously — individual, institutional, national, and international — and all downstream nodes inherit the constraints set at this layer. The key move is architectural: by placing GST upstream, the framework insists that ethical possibility is bounded by systemic reality.</p>
-      <p><strong>Individual Factors</strong> (gender, age, values, family genetics) and <strong>Practices</strong> (platforms, policies, guidelines) are co-inputs that flow into Awareness and Training respectively. These converge on the Stakeholder layer — all eight actor types, from regulators to research participants — which itself operates within the governing layer of institutional, national, and international law.</p>
-      <div class="pullquote">
-        <p>You cannot apply ethics to a system you have not mapped. GST provides the empirical ground truth before Principlism is permitted to operate.</p>
-      </div>
+      <p>The framework begins with <strong>General Systems Theory</strong> as the foundational, exogenous layer — the structural facts of the world before any ethical principle is applied. Its core components are <strong>interdependence, feedback loops, system boundaries, and dynamic interactions</strong>, the four elements that define the state space within which all subsequent ethical decisions must operate.</p>
+      <p>GST is mapped across four simultaneous levels of operation: individual, institutional, national, and international, explicitly incorporating platforms such as <strong>H3Africa Bionet</strong>, the European Genome-phenome Archive (EGA), and dbGaP. No Ugandan or African researcher operates in isolation from these global infrastructures.</p>
+      <p><strong>Individual Factors</strong> — gender, age, values, and genetic &amp; molecular properties — are treated as intrinsic biological facts independent of family structure, correctly accommodating adopted individuals or those without accessible familial genomic context. <strong>Practices</strong> (platforms, policies, guidelines) feed into training and capacity-building in parallel. Both vectors converge on a comprehensive <strong>Stakeholder</strong> network that now explicitly includes lawyers, alongside regulators, national RECs, collaborators, funders, CAB members, publishers, research groups, and participants.</p>
+      <div class="pullquote"><p>Ethical possibility is strictly bounded by systemic reality. No good intention overcomes absent infrastructure.</p></div>
     </div>
 
     <div class="narrative-section" id="princ">
       <div class="section-tag tag-princ">02 · Principlism</div>
       <h2>The Mediating Constraint Layer</h2>
-      <p><strong>Principlism</strong> is the mediating layer — not a set of goals, but a set of constraints on the optimizer. Autonomy, Beneficence, Non-maleficence, and Justice function as hard bounds on what decisions are permissible, given what the upstream system has made possible.</p>
-      <p>This is the critical reframe from standard Beauchamp &amp; Childress readings, where the four principles float without causal ordering. Here they are strictly downstream of GST — the content of what "autonomy" or "beneficence" it is even possible to honor has already been determined before this layer is reached.</p>
-      <p>Two newly added nodes expand the layer's empirical reach. <strong>Relational Factors</strong> — trust, collaboration, communication, and the Henrietta Lacks legacy — acknowledge that ethical constraints are not applied to ideal actors but to humans embedded in histories of exploitation. <strong>Community Engagement</strong> operationalises participant autonomy, informed consent, and legal/social risk mitigation, including re-identification.</p>
-      <div class="pullquote">
-        <p>Principlism bounds the search space. It does not define the solution — that is the work of the outcome layer.</p>
-      </div>
+      <p><strong>Principlism</strong> (Beauchamp &amp; Childress) functions here not as aspirational ideals but as hard constraints on permissible action within the state space already defined upstream. Autonomy, Beneficence, Non-maleficence, and Justice operate inside the empirical limits set by the GST layer.</p>
+      <p><strong>Social &amp; Relational Factors</strong> encompass trust, collaboration, and communication, but also — crucially — <strong>stigmatization, discrimination, and social shame</strong>. These are endogenous variables that must be modelled structurally, not treated as external risks. Failure to include them produces frameworks that are ethically aspirational but empirically inert in African contexts.</p>
+      <p><strong>Community Engagement</strong> operationalises participant autonomy through meaningful informed consent while mitigating social risk. All pathways then pass through the <strong>Ethical Concerns</strong> filter — informed consent, risk of re-identifiability, data misuse, and compromise — before the outcome layer is reached.</p>
     </div>
 
     <div class="narrative-section" id="dj">
       <div class="section-tag tag-dj">03 · Distributive Justice</div>
       <h2>The Measurable Output Layer</h2>
-      <p><strong>Distributive Justice</strong> is not an aspiration in this framework — it is a test. The outcome node is the downstream product of a correctly specified pipeline. If GST is accurately mapped and Principlism is rigorously applied as a constraint set, justice emerges as a measurable, falsifiable output.</p>
-      <p>The layer splits into two parallel diagnostic nodes before converging on the Outcome. <strong>Power Dynamics</strong> covers the LMIC/HIC asymmetry, researcher-participant imbalance, and institutional inequity. <strong>Data Sovereignty</strong> addresses ownership, commercialisation risk, and re-identification. Both are treated as measurable quantities, not moral abstractions.</p>
-      <p>The <strong>Outcome</strong> node specifies what justice looks like concretely: streamlined genomic data sharing, a stipulated benefit-sharing framework, equity, and empowerment of both researchers and regulators.</p>
-    </div>
-
-    <div class="narrative-section" id="power">
-      <div class="section-tag tag-power">04 · Power Dynamics</div>
-      <h2>Five Axes of Structural Asymmetry</h2>
-      <p>The framework names five distinct power asymmetries — all located in the Distributive Justice zone, meaning they are treated as outputs to be measured and corrected, not background conditions to be accepted.</p>
-      <div class="power-grid">
-        <div class="power-item">
-          <div class="power-item-label">LMIC vs. High-Income Countries</div>
-          <p>LMIC populations generate genomic data with high disease burden and unique diversity; analytic infrastructure, repositories, funding, and commercial benefit flow predominantly to HIC institutions.</p>
-        </div>
-        <div class="power-item">
-          <div class="power-item-label">Research Participants vs. Researchers</div>
-          <p>Participants contribute biological material with limited downstream visibility; researchers retain control over analysis, publication, and benefit. The Henrietta Lacks reference anchors this to documented historical injustice.</p>
-        </div>
-        <div class="power-item">
-          <div class="power-item-label">Institutional Imbalances</div>
-          <p>Northern institutions with legal teams and governance infrastructure negotiate from positions of strength against Southern research institutions operating under dependency constraints.</p>
-        </div>
-        <div class="power-item">
-          <div class="power-item-label">Data Ownership &amp; Commercialisation</div>
-          <p>Once data enters global repositories or pharmaceutical pipelines, questions of ownership and benefit-sharing become largely unresolvable retroactively — mitigated upstream through the benefit-sharing framework.</p>
-        </div>
-        <div class="power-item">
-          <div class="power-item-label">Re-identification &amp; Inequity Risk</div>
-          <p>Anonymised genomic data can be re-identified; populations most at risk have the least institutional recourse — LMIC participants, marginalised communities, those with limited genomic literacy at time of consent.</p>
-        </div>
-      </div>
+      <p><strong>Distributive Justice</strong> is the diagnostic endpoint. If GST parameters are accurately mapped and Principlism is rigorously applied, justice emerges as a concrete, falsifiable result — actively resisting <strong>ethical imperialism</strong> and mandating genuine <strong>benefit sharing</strong>.</p>
+      <p><strong>Power Dynamics</strong> surfaces LMIC–HIC asymmetries, researcher–participant imbalances, institutional power differentials, and commercialisation risks. <strong>Legal &amp; Sovereignty Issues</strong> — data ownership, access, intellectual property, national sovereignty — are now co-equal with power dynamics, not scattered footnotes.</p>
+      <p>The <strong>Outcome</strong> node defines the target state: streamlined genomic data sharing, a stipulated benefit-sharing framework, and the structural empowerment of every stakeholder and of the system itself.</p>
     </div>
 
     <div class="narrative-section" id="axiom">
-      <div class="section-tag tag-axiom">05 · Core Axiom</div>
-      <h2>Ethics as a Function of State Space</h2>
-      <p>The framework's sharpest intellectual contribution is its reframing of justice as a pipeline output rather than a normative aspiration. This makes it <strong>teachable, programmable, and falsifiable</strong>.</p>
-      <div class="pullquote">
-        <p>"If outcomes are inequitable, the error is upstream." Systemic capacity dictates ethical possibility.</p>
-      </div>
-      <p>The feedback loop in the DAG is not decorative. An inequitable outcome is a diagnostic signal: it means the loss function did not encode equity, the constraints were incorrectly specified, or the measurements were biased. The correction is structural — not a call for greater moral effort at the point of care, but a reconfiguration of the upstream system.</p>
-      <p>This is the move from <strong>ethics as philosophy</strong> to <strong>ethics as a constrained optimization pipeline</strong> — with Distributive Justice as the test of whether the system is correctly specified.</p>
+      <div class="section-tag tag-axiom">04 · Core Axiom</div>
+      <h2>The Thesis in One Sentence</h2>
+      <div class="pullquote"><p>"If outcomes are inequitable, the error is upstream."</p></div>
+      <p>Ethics is not an abstract overlay — it is a function of state space. Systemic capacity dictates what is ethically possible. When inequity appears, the corrective action must begin at the level of General Systems Theory: examining and adjusting the structural conditions that made those outcomes probable.</p>
+      <p>Moral exhortation addressed at individual actors cannot substitute for structural redesign. This is the framework's core contribution: not a new set of principles, but a new architecture for understanding why existing principles so often fail to produce just outcomes in practice.</p>
     </div>
 
   </aside>
 </main>
 
-<!-- ══════════════ FOOTER ══════════════ -->
 <footer>
-  <div class="footer-logo">Ukubona</div>
+  <div class="footer-logo">Genomic Data Sharing Framework</div>
   <div class="footer-meta">
-    <span>Framework: Ideal Genomic Data Sharing Process</span>
-    <span>GST → Principlism → Distributive Justice</span>
-    <span>ukubona-llc.github.io/debbie</span>
+    Prepared for Thesis Committee Presentation<br/>
+    Candidate: Debbie
   </div>
 </footer>
 
 <script>
-  // Intersection observer for narrative fade-in
   const sections = document.querySelectorAll('.narrative-section');
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
-  sections.forEach(s => obs.observe(s));
-
-  // Make first section immediately visible
-  sections[0]?.classList.add('visible');
+  sections.forEach(s => observer.observe(s));
 </script>
-
 </body>
 </html>
